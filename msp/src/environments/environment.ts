@@ -18,7 +18,7 @@ export const environment = {
     logHTTPRequestsToConsole: true,
     appConstants: {
         coreApiBaseUrl: 'http://localhost:9000/api',
-        serviceName: 'Medical Services Plan',
+        serviceName: 'Medical Services Plans',
         enableLogging: true,
         logBaseUrl: '/msp/api/logging',
         apiBaseUrl: '/msp/api',
