@@ -264,10 +264,9 @@
     <div v-if="requestImmigrationStatus">
       <h2 class="mt-3">Child's status in Canada</h2>
       <p>
-        Please provide your child's immigration status. You will be required to upload documents to
-        support your child's status in Canada. For arrivals through the Canada-Ukraine authorization
-        for emergency travel (CUAET) program, please select "Temporary Permit Holder or Diplomat"
-        from the menu below.
+        You will need to upload documents to support your child's status in Canada. For arrivals
+        through the Canada-Ukraine authorization for emergency travel (CUAET) program, please select
+        'Temporary Permit Holder or Diplomat' from the menu below.
       </p>
       <hr />
       <div class="row">
@@ -276,7 +275,7 @@
             :id="'child-status-' + index"
             v-model="status"
             :name="'child-status-' + index"
-            label="Immigration status in Canada"
+            label="Status in Canada"
             class="mt-3"
             default-option-label="Please select"
             :disable-placeholder="true"
@@ -290,7 +289,7 @@
             class="text-danger"
             aria-live="assertive"
           >
-            Please select your child's immigration status.
+            Please select your child's status.
           </div>
           <div v-if="status && status == statusOptions.TemporaryResident">
             <p>
@@ -376,11 +375,29 @@
         class="mt-3"
       >
         <h2>Documents</h2>
-        <p>
-          Provide a copy of an accepted document that shows your child’s status in Canada. If their
-          name is different from the name on the document, you must also upload a copy of a name
-          change certificate that shows their full legal name.
-        </p>
+        <div v-if="status === statusOptions.Citizen">
+          <p>Provide a copy of an accepted document that shows your child's status in Canada.</p>
+          <p>
+            If your are submitting
+            <strong> a birth certificate with an Indigenous language name, </strong>
+            please also provide a copy of the letter
+            <strong>
+              issued by the Vital Statistics Agency confirming your associated alternate spelling.
+            </strong>
+            Both documents are required to support your child's status in Canada.
+          </p>
+          <p>
+            If their name is different from the name on the document, you must also upload a copy of
+            a name change certificate that shows their full legal name.
+          </p>
+        </div>
+        <div v-else>
+          <p>
+            Provide a copy of an accepted document that shows your child’s status in Canada. If
+            their name is different from the name on the document, you must also upload a copy of a
+            name change certificate that shows their full legal name.
+          </p>
+        </div>
         <hr />
         <SelectComponent
           :id="'citizen-support-document-type-' + index"
@@ -508,6 +525,17 @@
           <p>
             Provide a copy of a name change certificate that shows your child's full legal name.
           </p>
+          <div v-if="status === statusOptions.Citizen">
+            <p>
+              If you are submitting
+              <strong> a change of name certificate with an Indigenous language name, </strong>
+              please also provide a copy of the letter
+              <strong>
+                issued by the Vital Statistics Agency confirming your associated alternate spelling.
+              </strong>
+              Both documents are required to update your child's name correctly.
+            </p>
+          </div>
           <hr />
           <SelectComponent
             :id="'name-change-doc-type-' + index"

@@ -309,10 +309,9 @@
             <h2 class="mt-4">Spouse's status in Canada</h2>
             <div class="heading mt-3">
               <p>
-                Provide your spouse's immigration status. You will be need to upload documents that
-                show your spouse's status in Canada. For arrivals through the Canada-Ukraine
-                authorization for emergency travel (CUAET) program, please select "Temporary Permit
-                Holder or Diplomat" from the menu below.
+                You will need to upload documents that show your spouse's status in Canada. For
+                arrivals through the Canada-Ukraine authorization for emergency travel (CUAET)
+                program, please select 'Temporary Permit Holder or Diplomat' from the menu below.
               </p>
             </div>
             <hr class="mt-0" />
@@ -324,7 +323,7 @@
                   name="spouse-status"
                   default-option-label="Please select"
                   :disable-placeholder="true"
-                  label="Immigration status in Canada"
+                  label="Status in Canada"
                   class="mt-3"
                   :required="true"
                   :options="citizenshipStatusOptions"
@@ -336,7 +335,7 @@
                   class="text-danger"
                   aria-live="assertive"
                 >
-                  Please select your spouse's immigration status.
+                  Please select your spouse's status.
                 </div>
                 <div
                   v-if="
@@ -398,12 +397,34 @@
               class="mt-3"
             >
               <h2>Documents</h2>
-              <p>
-                Provide a copy of an accepted document that shows your spouse’s status in Canada. If
-                their name is different from the name on the document, you must also upload a copy
-                of a marriage certificate, divorce decree, or name change certificate that shows
-                their full legal name.
-              </p>
+              <div v-if="spouseStatus === statusOptions.Citizen">
+                <p>
+                  Provide a copy of an accepted document that shows your spouse's status in Canada.
+                </p>
+                <p>
+                  If your are submitting
+                  <strong> a birth certificate with an Indigenous language name, </strong>
+                  please also provide a copy of the letter
+                  <strong>
+                    issued by the Vital Statistics Agency confirming your associated alternate
+                    spelling.
+                  </strong>
+                  Both documents are required to support your spouse's status in Canada.
+                </p>
+                <p>
+                  If their name is different from the name on the document, you must also upload a
+                  copy of a marriage certificate, divorce decree, or name change certificate that
+                  shows your full legal name.
+                </p>
+              </div>
+              <div v-else>
+                <p>
+                  Provide a copy of an accepted document that shows your spouse’s status in Canada.
+                  If their name is different from the name on the document, you must also upload a
+                  copy of a marriage certificate, divorce decree, or name change certificate that
+                  shows their full legal name.
+                </p>
+              </div>
               <hr />
               <SelectComponent
                 id="citizen-support-document-type"
@@ -535,6 +556,20 @@
                   Provide a copy of a marriage certificate, divorce decree, or name change
                   certificate that shows your spouse's full legal name.
                 </p>
+                <div v-if="spouseStatus === statusOptions.Citizen">
+                  <p>
+                    If you are submitting
+                    <strong>
+                      a change of name certificate with an Indigenous language name,
+                    </strong>
+                    please also provide a copy of the letter
+                    <strong>
+                      issued by the Vital Statistics Agency confirming your associated alternate
+                      spelling.
+                    </strong>
+                    Both documents are required to update your spouse's name correctly.
+                  </p>
+                </div>
                 <hr />
                 <SelectComponent
                   id="name-change-doc-type"

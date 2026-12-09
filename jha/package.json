@@ -1,6 +1,6 @@
 {
   "name": "jha",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "type": "module",
   "private": true,
   "scripts": {
@@ -40,7 +40,7 @@
     "@vitest/coverage-v8": "^4.1.5",
     "@vitest/eslint-plugin": "^1.6.16",
     "@vue/test-utils": "^2.4.6",
-    "cypress": "^15.14.2",
+    "cypress": "^15.21.2",
     "eslint": "^9.39.4",
     "eslint-plugin-compat": "^7.0.2",
     "eslint-plugin-cypress": "^5.1.1",
