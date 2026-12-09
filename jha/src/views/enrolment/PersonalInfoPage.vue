@@ -315,7 +315,7 @@
             <p>Provide a copy of an accepted document that shows your status in Canada.</p>
             <p>
               If your are submitting
-              <strong> a birth certificate with an indigenous language name, </strong>
+              <strong> a birth certificate with an Indigenous language name, </strong>
               please also provide a copy of the letter
               <strong>
                 issued by the Vital Statistics Agency confirming your associated alternate spelling.
