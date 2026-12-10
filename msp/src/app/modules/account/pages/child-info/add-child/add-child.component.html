@@ -42,7 +42,18 @@
         <div sectionTitleInfo>
           <h3 class="h2-style">Documents to support the your child's status in Canada</h3>
           <p>
-            Provide <b>one</b> of the required documents to support your child's immigration status in Canada.
+            Provide <strong>one</strong> of the required documents to support your child's status in Canada.
+          </p>
+          <p class="horizontal-line">
+            If you are submitting 
+            <strong>
+              a birth certificate with an Indigenous language name, 
+            </strong>
+            please also provide a copy of the letter 
+            <strong>
+              issued by the Vital Statistics Agency confirming your associated alternate spelling. 
+            </strong>
+            Both documents are required to support your child's status in Canada.
           </p>
           <div *ngIf="isWorkPermit()">
             <p>
@@ -88,8 +99,21 @@
         [(supportDoc)]="child.nameChangeDocs">
         <div sectionTitleInfo>
           <h2>Documents - Update name due to name change</h2>
+          <p>
+            Provide <strong>one</strong> of the required documents to support the child's name change.
+          </p>
           <p class="horizontal-line">
-            Provide <b>one</b> of the required documents to support the child's name change.
+            If you are submitting 
+            <strong>
+              a birth certificate with an Indigenous language name or a change of name certificate
+              with an Indigenous language name, 
+            </strong>
+            please also provide a copy of the letter 
+            <strong>
+              issued by the Vital Statistics Agency confirming your associated alternate spelling. 
+            </strong>
+            The certificate and letter must be submitted together to support the update of your child's 
+            name correctly.
           </p>
         </div>
       </msp-support-documents>
