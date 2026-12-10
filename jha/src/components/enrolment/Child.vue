@@ -289,7 +289,7 @@
             class="text-danger"
             aria-live="assertive"
           >
-            Please select your child's status.
+            Please select your child's status in Canada.
           </div>
           <div v-if="status && status == statusOptions.TemporaryResident">
             <p>
@@ -363,12 +363,6 @@
             </div>
           </div>
         </div>
-        <div
-          v-if="status === statusOptions.TemporaryResident"
-          class="col-md-5 d-flex align-items-end"
-        >
-          <SampleDocTipBox />
-        </div>
       </div>
       <div
         v-if="statusReason !== null && statusReason !== undefined"
@@ -378,7 +372,7 @@
         <div v-if="status === statusOptions.Citizen">
           <p>Provide a copy of an accepted document that shows your child's status in Canada.</p>
           <p>
-            If your are submitting
+            If you are submitting
             <strong> a birth certificate with an Indigenous language name, </strong>
             please also provide a copy of the letter
             <strong>
@@ -1698,7 +1692,6 @@ import { ChildAgeTypes } from "../../constants/child-age-types";
 import { isAfter, isBefore } from "date-fns";
 import TipBox from "@/components/TipBox.vue";
 import SampleImageTipBox from "@/components/SampleImageTipBox.vue";
-import SampleDocTipBox from "@/components/SampleDocTipBox.vue";
 import { mediumStyles, smallStyles } from "@/constants/input-styles";
 import spaEnvService from "@/services/spa-env-service";
 import {
@@ -1852,7 +1845,6 @@ export default {
     SampleImageTipBox,
     PostalCodeInput,
     ContactInformation,
-    SampleDocTipBox,
   },
   mixins: [pageContentMixin],
   props: {

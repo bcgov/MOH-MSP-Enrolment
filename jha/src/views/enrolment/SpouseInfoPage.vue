@@ -335,7 +335,7 @@
                   class="text-danger"
                   aria-live="assertive"
                 >
-                  Please select your spouse's status.
+                  Please select your spouse's status in Canada.
                 </div>
                 <div
                   v-if="
@@ -385,12 +385,6 @@
                   </div>
                 </div>
               </div>
-              <div
-                v-if="spouseStatus === statusOptions.TemporaryResident"
-                class="col-md-5 d-flex align-items-end"
-              >
-                <SampleDocTipBox />
-              </div>
             </div>
             <div
               v-if="spouseStatusReason !== null && spouseStatusReason !== undefined"
@@ -402,7 +396,7 @@
                   Provide a copy of an accepted document that shows your spouse's status in Canada.
                 </p>
                 <p>
-                  If your are submitting
+                  If you are submitting
                   <strong> a birth certificate with an Indigenous language name, </strong>
                   please also provide a copy of the letter
                   <strong>
@@ -414,7 +408,7 @@
                 <p>
                   If their name is different from the name on the document, you must also upload a
                   copy of a marriage certificate, divorce decree, or name change certificate that
-                  shows your full legal name.
+                  shows their full legal name.
                 </p>
               </div>
               <div v-else>
@@ -1417,7 +1411,6 @@ import {
 } from "@/store/modules/enrolment-module";
 import TipBox from "@/components/TipBox.vue";
 import SampleImageTipBox from "@/components/SampleImageTipBox.vue";
-import SampleDocTipBox from "@/components/SampleDocTipBox.vue";
 import pageStepperMixin from "@/mixins/page-stepper-mixin";
 import {
   firstNameMaxLength,
@@ -1516,7 +1509,6 @@ export default {
     FileUploader,
     TipBox,
     SampleImageTipBox,
-    SampleDocTipBox,
     ContactInformation,
   },
   mixins: [pageContentMixin, pageStepperMixin],
