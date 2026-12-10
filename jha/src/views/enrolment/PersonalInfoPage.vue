@@ -252,7 +252,7 @@
                 class="text-danger"
                 aria-live="assertive"
               >
-                Please select your status.
+                Please select your status in Canada.
               </div>
               <div
                 v-if="
@@ -300,12 +300,6 @@
                 </div>
               </div>
             </div>
-            <div
-              v-if="citizenshipStatus === StatusInCanada.TemporaryResident"
-              class="col-md-5 d-flex align-items-end"
-            >
-              <SampleDocTipBox />
-            </div>
           </div>
         </div>
 
@@ -314,7 +308,7 @@
           <div v-if="citizenshipStatus === StatusInCanada.Citizen">
             <p>Provide a copy of an accepted document that shows your status in Canada.</p>
             <p>
-              If your are submitting
+              If you are submitting
               <strong> a birth certificate with an Indigenous language name, </strong>
               please also provide a copy of the letter
               <strong>
@@ -1303,7 +1297,6 @@ import { SupportDocumentTypes } from "@/constants/document-types";
 import ConsentModal from "@/components/ConsentModal.vue";
 import TipBox from "@/components/TipBox.vue";
 import SampleImageTipBox from "@/components/SampleImageTipBox.vue";
-import SampleDocTipBox from "@/components/SampleDocTipBox.vue";
 import { isAfter, isBefore, isSameDay, addDays, startOfToday, subDays, subYears } from "date-fns";
 import pageStepperMixin from "@/mixins/page-stepper-mixin";
 import {
@@ -1367,7 +1360,6 @@ export default {
     RadioComponent,
     RegionSelect,
     SampleImageTipBox,
-    SampleDocTipBox,
     SelectComponent,
     SINInput,
     TipBox,
