@@ -229,9 +229,10 @@
         <div v-if="requestImmigrationStatus">
           <h2 class="mt-4">Your status in Canada</h2>
           <p>
-            You will need to upload documents that show your status in Canada. For arrivals through
-            the Canada-Ukraine authorization for emergency travel (CUAET) program, please select
-            'Temporary Permit Holder or Diplomat' from the menu below.
+            Provide your immigration status. You will need to upload documents that show your status
+            in Canada. For arrivals through the Canada-Ukraine authorization for emergency travel
+            (CUAET) program, please select 'Temporary Permit Holder or Diplomat' from the menu
+            below.
           </p>
           <hr />
           <div class="row">
@@ -239,7 +240,7 @@
               <SelectComponent
                 id="immigration-status"
                 v-model="citizenshipStatus"
-                label="Status in Canada"
+                label="Immigration status in Canada"
                 default-option-label="Please select"
                 :disable-placeholder="true"
                 :required="true"
@@ -252,7 +253,7 @@
                 class="text-danger"
                 aria-live="assertive"
               >
-                Please select your status in Canada.
+                Please select your immigration status.
               </div>
               <div
                 v-if="
@@ -300,36 +301,22 @@
                 </div>
               </div>
             </div>
+            <div
+              v-if="citizenshipStatus === StatusInCanada.TemporaryResident"
+              class="col-md-5 d-flex align-items-end"
+            >
+              <SampleDocTipBox />
+            </div>
           </div>
         </div>
 
         <div v-if="isCitizenshipDocsShown">
           <h2 class="mt-4">Documents</h2>
-          <div v-if="citizenshipStatus === StatusInCanada.Citizen">
-            <p>Provide a copy of an accepted document that shows your status in Canada.</p>
-            <p>
-              If you are submitting
-              <strong> a birth certificate with an Indigenous language name, </strong>
-              please also provide a copy of the letter
-              <strong>
-                issued by the Vital Statistics Agency confirming your associated alternate spelling.
-              </strong>
-              Both documents are required to support your status in Canada.
-            </p>
-            <p>
-              If your name is different from the name on the document, you must also upload a copy
-              of a marriage certificate, divorce decree, or name change certificate that shows your
-              full legal name.
-            </p>
-          </div>
-          <div v-else>
-            <p>
-              Provide a copy of an accepted document that shows your status in Canada. If your name
-              is different from the name on the document, you must also upload a copy of a marriage
-              certificate, divorce decree, or name change certificate that shows your full legal
-              name.
-            </p>
-          </div>
+          <p>
+            Provide a copy of an accepted document that shows your status in Canada. If your name is
+            different from the name on the document, you must also upload a copy of a marriage
+            certificate, divorce decree, or name change certificate that shows your full legal name.
+          </p>
           <hr />
           <SelectComponent
             id="citizen-support-document-type"
@@ -461,17 +448,6 @@
             Provide a copy of a marriage certificate, divorce decree, or name change certificate
             that shows your full legal name.
           </p>
-          <div v-if="citizenshipStatus === StatusInCanada.Citizen">
-            <p>
-              If you are submitting
-              <strong> a change of name certificate with an Indigenous language name, </strong>
-              please also provide a copy of the letter
-              <strong>
-                issued by the Vital Statistics Agency confirming your associated alternate spelling.
-              </strong>
-              Both documents are required to update your name correctly.
-            </p>
-          </div>
           <hr />
           <SelectComponent
             id="name-change-doc-type"
@@ -1297,6 +1273,7 @@ import { SupportDocumentTypes } from "@/constants/document-types";
 import ConsentModal from "@/components/ConsentModal.vue";
 import TipBox from "@/components/TipBox.vue";
 import SampleImageTipBox from "@/components/SampleImageTipBox.vue";
+import SampleDocTipBox from "@/components/SampleDocTipBox.vue";
 import { isAfter, isBefore, isSameDay, addDays, startOfToday, subDays, subYears } from "date-fns";
 import pageStepperMixin from "@/mixins/page-stepper-mixin";
 import {
@@ -1360,6 +1337,7 @@ export default {
     RadioComponent,
     RegionSelect,
     SampleImageTipBox,
+    SampleDocTipBox,
     SelectComponent,
     SINInput,
     TipBox,
