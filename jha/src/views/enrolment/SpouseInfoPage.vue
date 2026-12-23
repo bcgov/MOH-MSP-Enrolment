@@ -317,7 +317,7 @@
             </div>
             <hr class="mt-0" />
             <div class="row">
-              <div class="col-md-7">
+              <div class="col">
                 <SelectComponent
                   id="spouse-status"
                   v-model="spouseStatus"
@@ -385,12 +385,6 @@
                     This field is required.
                   </div>
                 </div>
-              </div>
-              <div
-                v-if="spouseStatus === statusOptions.TemporaryResident"
-                class="col-md-5 d-flex align-items-end"
-              >
-                <SampleDocTipBox />
               </div>
             </div>
             <div
@@ -1382,7 +1376,6 @@ import {
 } from "@/store/modules/enrolment-module";
 import TipBox from "@/components/TipBox.vue";
 import SampleImageTipBox from "@/components/SampleImageTipBox.vue";
-import SampleDocTipBox from "@/components/SampleDocTipBox.vue";
 import pageStepperMixin from "@/mixins/page-stepper-mixin";
 import {
   firstNameMaxLength,
@@ -1481,7 +1474,6 @@ export default {
     FileUploader,
     TipBox,
     SampleImageTipBox,
-    SampleDocTipBox,
     ContactInformation,
   },
   mixins: [pageContentMixin, pageStepperMixin],
