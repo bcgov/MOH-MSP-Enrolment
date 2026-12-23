@@ -271,7 +271,7 @@
       </p>
       <hr />
       <div class="row">
-        <div class="col-md-7">
+        <div class="col">
           <SelectComponent
             :id="'child-status-' + index"
             v-model="status"
@@ -363,12 +363,6 @@
               This field is required.
             </div>
           </div>
-        </div>
-        <div
-          v-if="status === statusOptions.TemporaryResident"
-          class="col-md-5 d-flex align-items-end"
-        >
-          <SampleDocTipBox />
         </div>
       </div>
       <div
@@ -1670,7 +1664,6 @@ import { ChildAgeTypes } from "../../constants/child-age-types";
 import { isAfter, isBefore } from "date-fns";
 import TipBox from "@/components/TipBox.vue";
 import SampleImageTipBox from "@/components/SampleImageTipBox.vue";
-import SampleDocTipBox from "@/components/SampleDocTipBox.vue";
 import { mediumStyles, smallStyles } from "@/constants/input-styles";
 import spaEnvService from "@/services/spa-env-service";
 import {
@@ -1824,7 +1817,6 @@ export default {
     SampleImageTipBox,
     PostalCodeInput,
     ContactInformation,
-    SampleDocTipBox,
   },
   mixins: [pageContentMixin],
   props: {

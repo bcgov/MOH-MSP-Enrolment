@@ -301,12 +301,6 @@
                 </div>
               </div>
             </div>
-            <div
-              v-if="citizenshipStatus === StatusInCanada.TemporaryResident"
-              class="col-md-5 d-flex align-items-end"
-            >
-              <SampleDocTipBox />
-            </div>
           </div>
         </div>
 
@@ -1273,7 +1267,6 @@ import { SupportDocumentTypes } from "@/constants/document-types";
 import ConsentModal from "@/components/ConsentModal.vue";
 import TipBox from "@/components/TipBox.vue";
 import SampleImageTipBox from "@/components/SampleImageTipBox.vue";
-import SampleDocTipBox from "@/components/SampleDocTipBox.vue";
 import { isAfter, isBefore, isSameDay, addDays, startOfToday, subDays, subYears } from "date-fns";
 import pageStepperMixin from "@/mixins/page-stepper-mixin";
 import {
@@ -1337,7 +1330,6 @@ export default {
     RadioComponent,
     RegionSelect,
     SampleImageTipBox,
-    SampleDocTipBox,
     SelectComponent,
     SINInput,
     TipBox,
